@@ -1,4 +1,4 @@
-RELAY 0.2.3 — prototipo privato per Windows 11
+RELAY 0.2.4 — prototipo privato per Windows 11
 =============================================
 L'applicazione e' originale, non e' un clone di Discord. Usa una piccola
 app web locale visualizzata in una finestra dedicata di Microsoft Edge.
@@ -102,3 +102,16 @@ di Windows non vanno ignorati alla cieca. Verificare origine e hash del file.
 Gli amici devono inserire un indirizzo server raggiungibile (HTTPS da Internet
 o HTTP su rete privata fidata). Il client non fornisce hosting e non aggira
 firewall o limiti di rete. Non inviare il database agli amici.
+
+RETE PRIVATA TAILSCALE (0.2.4)
+Con Relay avviato in modalita localhost (Avvia-Relay.cmd), Tailscale Serve
+puo' inoltrare HTTPS alla porta 8787. Non usare Funnel e non aprire porte
+HTTP del router. Nel terminale amministratore Windows eseguire:
+  tailscale serve --bg http://127.0.0.1:8787
+Condividere solo con amici fidati, limitando l'accesso al PC ospitante alla
+porta HTTPS 443 nelle regole di rete Tailscale. Gli amici devono avere Tailscale
+attivo e autorizzato. Il server respinge accessi proxy senza identita Tailscale
+e non consente le funzioni amministrative del launcher tramite proxy.
+Usare il codice invito Relay separatamente. Per arrestare Serve: tailscale serve off.
+La voce WebRTC da reti differenti va verificata: potrebbe richiedere altra
+configurazione ICE/TURN. Non e' inclusa nell'aggiornamento.

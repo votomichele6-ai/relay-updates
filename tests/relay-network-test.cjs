@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict');const {isLocal,proxyOrigin,requestAllowed,expectedOrigin,secureRequest}=require('../lib/relay-network');
+const make=(addr,headers)=>({socket:{remoteAddress:addr},headers});const bind='127.0.0.1';
+const direct=make('127.0.0.1',{host:'localhost:8787'});assert(isLocal(direct));assert(requestAllowed(direct,bind));assert.equal(expectedOrigin(direct,bind,false),'http://localhost:8787');assert(!secureRequest(direct,bind,false));
+const tailscale=make('127.0.0.1',{host:'pc-example.tailnet-example.ts.net','tailscale-user-login':'friend@example.com','x-forwarded-proto':'https','x-forwarded-for':'100.64.1.2'});assert(!isLocal(tailscale));assert(requestAllowed(tailscale,bind));assert.equal(proxyOrigin(tailscale,bind),'https://pc-example.tailnet-example.ts.net');assert(secureRequest(tailscale,bind,false));assert(!requestAllowed(tailscale,'0.0.0.0'));
+const rewritten=make('127.0.0.1',{...tailscale.headers,host:'127.0.0.1:8787','x-forwarded-host':'pc-example.tailnet-example.ts.net'});assert(!isLocal(rewritten));assert.equal(expectedOrigin(rewritten,bind,false),'https://pc-example.tailnet-example.ts.net');
+const funnel=make('127.0.0.1',{host:'pc-example.tailnet-example.ts.net','x-forwarded-proto':'https','x-forwarded-for':'203.0.113.1'});assert(!requestAllowed(funnel,bind));
+const spoof=make('192.168.0.5',tailscale.headers);assert(!requestAllowed(spoof,bind));assert(!proxyOrigin(spoof,bind));
+const insecure=make('127.0.0.1',{...tailscale.headers,'x-forwarded-proto':'http'});assert(!requestAllowed(insecure,bind));const rebound=make('127.0.0.1',{host:'other.example.com'});assert(!requestAllowed(rebound,bind));const lan=make('192.168.1.2',{host:'192.168.1.3:8787'});assert(requestAllowed(lan,'0.0.0.0'));assert(!isLocal(lan));
+console.log('PASS: origine HTTPS Serve, cookie sicuri, pagina launcher non accessibile tramite proxy, Funnel senza identita respinto, spoof remoto respinto, HTTP locale mantenuto.');

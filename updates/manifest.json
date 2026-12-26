@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "version": "0.2.3",
+  "version": "0.2.4",
   "files": [
     {
       "path": "server.js",
-      "bytes": 12791,
-      "sha256": "8dab86795398866b5ad49958bc8a0e24760761946a17713875c555eed790d503"
+      "bytes": 12919,
+      "sha256": "88a4921dad1210bb260345d614e3e692801508eaafdea96787e3d4922f4b79b7"
     },
     {
       "path": "public/index.html",
@@ -29,8 +29,8 @@
     },
     {
       "path": "LEGGIMI.txt",
-      "bytes": 6085,
-      "sha256": "4a59b305452a0d320f0d4cab0095a6fdf48644de3333c6ee1b62abdceca6df0e"
+      "bytes": 6903,
+      "sha256": "27aec63a977b41858999cb88cb45b3f7d906f978e470dbff589a9448391ddca8"
     },
     {
       "path": "updater.js",
@@ -61,6 +61,11 @@
       "path": "lib/relay-client-source.json",
       "bytes": 11657,
       "sha256": "be51b98eda60269a10cb68495b5e028c3db855001a07f3a5ec07b95493ebfa39"
+    },
+    {
+      "path": "lib/relay-network.js",
+      "bytes": 1915,
+      "sha256": "99d6c7d263fb6f6492caaca60673835ff851ffac37749e962799c7ddcb60e054"
     }
   ]
 }
