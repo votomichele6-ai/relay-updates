@@ -7,3 +7,4 @@ dati/
 *.pfx
 *.p12
 node_modules/
+ultimo-controllo.json

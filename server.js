@@ -1,5 +1,6 @@
 'use strict';
 const http=require('node:http'), https=require('node:https'), fs=require('node:fs'), path=require('node:path'), crypto=require('node:crypto'), os=require('node:os');
+const {repoURL,download,checkManifest,compare}=require('./updater');
 const ROOT=__dirname, DATA=path.join(ROOT,'dati'), DB=path.join(DATA,'server.json');
 fs.mkdirSync(DATA,{recursive:true});
 const env=process.env, PORT=Number(env.RELAY_PORT||8787), HOST=env.RELAY_HOST||'127.0.0.1';
@@ -23,13 +24,21 @@ function loginCookie(res,u){let key=crypto.randomBytes(32).toString('hex');sessi
 function slow(req){const ip=req.socket.remoteAddress||'unknown',now=Date.now();let a=attempts.get(ip)||{count:0,reset:now+60000};if(a.reset<now)a={count:0,reset:now+60000};a.count++;attempts.set(ip,a);return a.count>12;}
 function roomBy(r){return state.rooms.find(x=>x.id===r);}
 function snapshot(u){return {me:publicUser(u),users:state.users.map(publicUser),rooms:state.rooms,online:online(),invite:u.role==='admin'?state.invite:undefined,voice:[...voice.keys()].map(uid=>({id:uid,...voice.get(uid)})),iceServers:env.RELAY_STUN?[{urls:env.RELAY_STUN}]:[]};}
-const staticFiles={'/':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/voice-meter.js':['voice-meter.js','text/javascript; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8']};
+const staticFiles={'/app':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/voice-meter.js':['voice-meter.js','text/javascript; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8']};
+const launcherFiles={'/launcher':['launcher.html','text/html; charset=utf-8'],'/launcher.css':['launcher.css','text/css; charset=utf-8'],'/launcher.js':['launcher.js','text/javascript; charset=utf-8']};
+function isLocal(req){return ['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)&&/^(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i.test(req.headers.host||'');}
+function localVersion(){try{return JSON.parse(fs.readFileSync(path.join(ROOT,'versione.json'),'utf8')).version||'0.2.2';}catch{return '0.2.2';}}
+function lastCheck(){try{const c=JSON.parse(fs.readFileSync(path.join(ROOT,'ultimo-controllo.json'),'utf8'));return Number.isFinite(c.time)&&['updated','current','error'].includes(c.result)?{time:c.time,result:c.result}:null;}catch{return null;}}
+let checkCache=null,checkPending=null;
+async function checkLauncher(){if(checkCache&&Date.now()-checkCache.checkedAt<15000)return checkCache;if(checkPending)return checkPending;checkPending=(async()=>{const c=JSON.parse(fs.readFileSync(path.join(ROOT,'aggiornamenti.json'),'utf8'));const m=checkManifest(JSON.parse((await download(repoURL(c.repository)+'updates/manifest.json',32768)).toString('utf8')));const version=localVersion();checkCache={version,latest:m.version,updateAvailable:compare(m.version,version)>0,checkedAt:Date.now()};return checkCache;})();try{return await checkPending;}finally{checkPending=null;}}
 async function handle(req,res){
   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; media-src 'self' blob:; frame-ancestors 'none'");
   try{
     const url=new URL(req.url,'http://localhost'), p=url.pathname,method=req.method;
     if(method==='POST'){const origin=req.headers.origin;if(origin){const expected=`${tls?'https':'http'}://${req.headers.host}`;if(origin!==expected)return json(res,403,{error:'Origine non consentita'});}}
-    if(method==='GET'&&staticFiles[p]){const [file,mime]=staticFiles[p];res.writeHead(200,{'Content-Type':mime,'Cache-Control':'no-store'});return res.end(fs.readFileSync(path.join(ROOT,'public',file)));}
+    if(method==='GET'&&p==='/api/launcher/status'){if(!isLocal(req))return json(res,404,{error:'Non trovato'});return json(res,200,{version:localVersion(),lastCheck:lastCheck()});}
+    if(method==='GET'&&p==='/api/launcher/check'){if(!isLocal(req))return json(res,404,{error:'Non trovato'});try{return json(res,200,await checkLauncher());}catch{return json(res,503,{error:'Controllo aggiornamenti non disponibile'});}}
+    if(method==='GET'&&(p==='/'||staticFiles[p]||launcherFiles[p])){if(launcherFiles[p]&&!isLocal(req))return json(res,404,{error:'Non trovato'});const [file,mime]=p==='/'?(isLocal(req)?launcherFiles['/launcher']:staticFiles['/app']):(staticFiles[p]||launcherFiles[p]);res.writeHead(200,{'Content-Type':mime,'Cache-Control':'no-store'});return res.end(fs.readFileSync(path.join(ROOT,'public',file)));}
     if(method==='POST'&&(p==='/api/login'||p==='/api/register')){
       if(slow(req))return json(res,429,{error:'Troppi tentativi. Attendi un minuto.'});const b=await body(req),name=String(b.name||'').trim(),password=String(b.password||'');
       if(!/^[\p{L}\p{N}_ .-]{2,24}$/u.test(name))return json(res,400,{error:'Usa un nome utente (2–24 caratteri), non un indirizzo e-mail. Sono ammessi lettere, numeri, spazi, punto, trattino e underscore.'});

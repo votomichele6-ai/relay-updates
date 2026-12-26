@@ -1,4 +1,4 @@
-RELAY 0.2.1 — prototipo privato per Windows 11
+RELAY 0.2.2 — prototipo privato per Windows 11
 =============================================
 L'applicazione e' originale, non e' un clone di Discord. Usa una piccola
 app web locale visualizzata in una finestra dedicata di Microsoft Edge.
@@ -83,3 +83,10 @@ Non legge o modifica il database dati/server.json. Non pubblicare la cartella
 dati, configurazioni private, credenziali o certificati nel repository.
 Il repository pubblico e' una sorgente di codice fidata; gli aggiornamenti
 non sono firmati digitalmente. Proteggi l'account GitHub e i permessi di scrittura.
+
+LAUNCHER GRAFICO 0.2.2
+Dopo il controllo automatico gli utenti sul PC ospitante vedono il launcher
+grafico con versione, stato e pulsante Avvia Relay. Il controllo manuale nel
+launcher verifica la presenza di nuove versioni; per installarle, chiudi
+Relay e il terminale server e avvia nuovamente Avvia-Relay.cmd. Gli amici
+sulle altre reti vedono direttamente la schermata account, non il launcher.

@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "version": "0.2.1",
+  "version": "0.2.2",
   "files": [
     {
       "path": "server.js",
-      "bytes": 10018,
-      "sha256": "3a91df1f86693816acfa0b87f4110c9eafaac3eeeec1071024470d2649a31d20"
+      "bytes": 12101,
+      "sha256": "b37bb9abef81989ca7278e05dd5e941738716adca851a68ec03d01bd19591ec0"
     },
     {
       "path": "public/index.html",
@@ -29,13 +29,28 @@
     },
     {
       "path": "LEGGIMI.txt",
-      "bytes": 4885,
-      "sha256": "25c4d9da72e6e654b1f2c3c5a4617eeaff35985d0e38873b9cc57e03e353594e"
+      "bytes": 5285,
+      "sha256": "51d30324ba82fe899450f683e95ac03d140566ab67b29e045642bfe68606d397"
     },
     {
       "path": "updater.js",
-      "bytes": 6513,
-      "sha256": "34a3751593df170d233ebacf330aa88d9cd50663adac1806b67e16e94cb8e45e"
+      "bytes": 6740,
+      "sha256": "829a375cbec5a0a90290b1a48bdb5bcca8b68506154db21cfc9d57a5f0cd37f5"
+    },
+    {
+      "path": "public/launcher.css",
+      "bytes": 5019,
+      "sha256": "1432b39f5db0f5496318d1b033e700b4b27003fbf1adb73ca5a2ffec615e4bc3"
+    },
+    {
+      "path": "public/launcher.html",
+      "bytes": 1688,
+      "sha256": "c288292ca41035b8cdff1a30971d1702a4c4ccaff1288ee0e71d3dd1948e125d"
+    },
+    {
+      "path": "public/launcher.js",
+      "bytes": 2080,
+      "sha256": "c819836be7f049fb37ae0918b626ddce0f97e867d3273204cc7d4431c2dd20cc"
     }
   ]
 }
