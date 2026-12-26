@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "version": "0.2.1",
+  "files": [
+    {
+      "path": "server.js",
+      "bytes": 10018,
+      "sha256": "3a91df1f86693816acfa0b87f4110c9eafaac3eeeec1071024470d2649a31d20"
+    },
+    {
+      "path": "public/index.html",
+      "bytes": 5278,
+      "sha256": "14a2eb303f7eb367fece3212f0306497ad0419cb5d94db78f6ae9a06ede52c76"
+    },
+    {
+      "path": "public/app.js",
+      "bytes": 15330,
+      "sha256": "9c3d696b397d0e3f62f78c948fb6199318cbf418f03818fcf70c01e8bf56d51e"
+    },
+    {
+      "path": "public/style.css",
+      "bytes": 11329,
+      "sha256": "ace2beb664314403b43be824c1c7e36eedda1c2d93f0f3258b60d40daa6474e8"
+    },
+    {
+      "path": "public/voice-meter.js",
+      "bytes": 2820,
+      "sha256": "b1f35e6b89388fed81eab14a9c320d01b98bf934a1aec70cb8093f2ed95bd0fa"
+    },
+    {
+      "path": "LEGGIMI.txt",
+      "bytes": 4885,
+      "sha256": "25c4d9da72e6e654b1f2c3c5a4617eeaff35985d0e38873b9cc57e03e353594e"
+    },
+    {
+      "path": "updater.js",
+      "bytes": 6513,
+      "sha256": "34a3751593df170d233ebacf330aa88d9cd50663adac1806b67e16e94cb8e45e"
+    }
+  ]
+}

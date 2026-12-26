@@ -1,0 +1,85 @@
+RELAY 0.2.1 — prototipo privato per Windows 11
+=============================================
+L'applicazione e' originale, non e' un clone di Discord. Usa una piccola
+app web locale visualizzata in una finestra dedicata di Microsoft Edge.
+Non richiede Electron; non e' stato misurato il consumo di RAM/CPU.
+
+AGGIORNAMENTO DALLA VERSIONE 0.1
+- Chiudi la finestra Relay e arresta il server (Ctrl+C).
+- Estrai il nuovo ZIP nella cartella che contiene RelayWin.
+- Accetta la sostituzione dei file esistenti; NON eliminare la cartella dati.
+- Avvia nuovamente Avvia-Relay.cmd. Usa le credenziali gia' create.
+
+NOVITA 0.2
+- Indicatore luminoso animato quando un partecipante parla in una sala vocale.
+- Attivazione da livello audio locale e ricevuto via WebRTC; nessuna registrazione.
+- Nome e avatar evidenziati nella sala, nella lista laterale e tra gli utenti online.
+- Rilascio breve per evitare lo sfarfallio e spegnimento con microfono disattivato.
+- Messaggio di registrazione piu' chiaro se si usa un indirizzo e-mail come nome.
+
+AVVIO SUL TUO PC
+1. Estrai TUTTO il file ZIP in una cartella (es. Desktop\Relay).
+2. Se non hai Node.js LTS, esegui Installa-Node.cmd e autorizza l'installazione
+   gratuita. In alternativa scaricalo da https://nodejs.org/it/download.
+3. Esegui Avvia-Relay.cmd. Si apre il server e la finestra Relay.
+4. Nel terminale del server leggi il codice di invito. Seleziona Registrati,
+   inserisci nome, password e codice. Il PRIMO iscritto diventa amministratore.
+5. Il server deve rimanere in esecuzione. Chiudi il terminale per arrestarlo.
+   I messaggi e gli account sono conservati nella cartella dati.
+
+AMICI SULLA STESSA RETE LOCALE FIDATA
+- Arresta prima il server locale e avvia Avvia-Server-LAN.cmd sul PC ospitante.
+- Se Windows Firewall mostra una richiesta, consenti solo sulle reti private
+  fidate, non sulle reti pubbliche. Il server mostra un indirizzo IP LAN.
+- Gli amici avviano Apri-Relay-Amico.cmd o aprono quell'indirizzo nel browser.
+  Comunica loro il codice invito. Non devono installare Node.js come client.
+- L'HTTP LAN non e' cifrato: solo test su rete fidata, password dedicate.
+  Microfono e condivisione schermo richiedono un contesto sicuro (HTTPS o
+  localhost); non funzionano normalmente per altri dispositivi su HTTP LAN.
+
+AMICI A DISTANZA
+Questa versione NON include hosting, relay vocale TURN, dominio o tunnel.
+Non aprire la porta HTTP sul router per esporla a Internet. Per usarla in
+produzione serve un server raggiungibile tramite HTTPS con certificato TLS
+attendibile, protezione di rete, backup e test di sicurezza. Il server puo'
+leggere RELAY_HOST, RELAY_PORT, RELAY_CERT e RELAY_KEY (variabili d'ambiente).
+WebRTC usa connessioni peer-to-peer (max 6 per sala); RELAY_STUN consente uno
+STUN opzionale. NAT e firewall possono richiedere anche TURN, non incluso.
+
+FUNZIONI 0.2
+- registrazione privata con codice invito, accesso, password scrypt con salt;
+- account amministratore, utenti online, canali di testo e vocali;
+- messaggi aggiornati in tempo reale, fino a 500 messaggi per canale salvati;
+- creazione canali da parte dell'amministratore, logout;
+- voce e condivisione schermo WebRTC sperimentali in contesto sicuro.
+
+LIMITI
+Non sono ancora inclusi messaggi privati, trasferimento di file, notifiche di
+sistema, moderazione avanzata, recupero password, crittografia end-to-end,
+installatore .exe o servizio di hosting. Il server e' pensato per piccoli
+gruppi fidati e non e' stato sottoposto ad audit di sicurezza. L'accesso
+in remoto e le funzionalita' WebRTC richiedono test reali fra due PC Windows.
+Non condividere la cartella dati (contiene il database privato).
+
+Sorgente JS/HTML/CSS incluso; nessuna dipendenza npm da installare.
+
+VERIFICHE ESEGUITE
+Test automatici del server Node.js con due utenti: registrazione e rifiuto
+di codici errati, permessi, chat in tempo reale, storico persistente, canali,
+segnalazione vocale, mute, uscita e accesso dopo riavvio: superati.
+Il test grafico e WebRTC effettivo non e' stato eseguito: in questo ambiente
+non e' disponibile un browser funzionante. I launcher Windows non sono stati
+eseguiti su un PC Windows.
+
+Versione 0.2: test automatico del rilevatore di voce con audio simulato passato
+(soglie, pausa, mute, risorse). L'animazione non e' ancora stata provata
+con un microfono reale su Windows 11.
+
+AGGIORNAMENTI AUTOMATICI
+Il launcher controlla https://github.com/votomichele6-ai/relay-updates
+sul ramo main via HTTPS. Scarica solo i file modificati, verifica dimensione
+e SHA-256 e ripristina i file precedenti se una sostituzione fallisce.
+Non legge o modifica il database dati/server.json. Non pubblicare la cartella
+dati, configurazioni private, credenziali o certificati nel repository.
+Il repository pubblico e' una sorgente di codice fidata; gli aggiornamenti
+non sono firmati digitalmente. Proteggi l'account GitHub e i permessi di scrittura.
