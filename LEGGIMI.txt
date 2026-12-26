@@ -1,4 +1,4 @@
-RELAY 0.2.2 — prototipo privato per Windows 11
+RELAY 0.2.3 — prototipo privato per Windows 11
 =============================================
 L'applicazione e' originale, non e' un clone di Discord. Usa una piccola
 app web locale visualizzata in una finestra dedicata di Microsoft Edge.
@@ -90,3 +90,15 @@ grafico con versione, stato e pulsante Avvia Relay. Il controllo manuale nel
 launcher verifica la presenza di nuove versioni; per installarle, chiudi
 Relay e il terminale server e avvia nuovamente Avvia-Relay.cmd. Gli amici
 sulle altre reti vedono direttamente la schermata account, non il launcher.
+
+INSTALLER CLIENT PER GLI AMICI (0.2.3)
+Dal launcher del PC Windows ospitante, premere Crea installer .exe. Il server
+compila un piccolo programma WinForms con il compilatore .NET Framework
+presente su Windows, esegue un test di validazione e restituisce RelaySetup.exe.
+L'installer crea collegamenti sul desktop e in Start, installa per utente senza
+richiedere Node.js o privilegi amministrativi; necessita di Edge o browser
+predefinito per aprire la chat. Non e' firmato digitalmente: eventuali avvisi
+di Windows non vanno ignorati alla cieca. Verificare origine e hash del file.
+Gli amici devono inserire un indirizzo server raggiungibile (HTTPS da Internet
+o HTTP su rete privata fidata). Il client non fornisce hosting e non aggira
+firewall o limiti di rete. Non inviare il database agli amici.

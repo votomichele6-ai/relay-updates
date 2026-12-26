@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "version": "0.2.2",
+  "version": "0.2.3",
   "files": [
     {
       "path": "server.js",
-      "bytes": 12101,
-      "sha256": "b37bb9abef81989ca7278e05dd5e941738716adca851a68ec03d01bd19591ec0"
+      "bytes": 12791,
+      "sha256": "8dab86795398866b5ad49958bc8a0e24760761946a17713875c555eed790d503"
     },
     {
       "path": "public/index.html",
@@ -29,8 +29,8 @@
     },
     {
       "path": "LEGGIMI.txt",
-      "bytes": 5285,
-      "sha256": "51d30324ba82fe899450f683e95ac03d140566ab67b29e045642bfe68606d397"
+      "bytes": 6085,
+      "sha256": "4a59b305452a0d320f0d4cab0095a6fdf48644de3333c6ee1b62abdceca6df0e"
     },
     {
       "path": "updater.js",
@@ -39,18 +39,28 @@
     },
     {
       "path": "public/launcher.css",
-      "bytes": 5019,
-      "sha256": "1432b39f5db0f5496318d1b033e700b4b27003fbf1adb73ca5a2ffec615e4bc3"
+      "bytes": 5842,
+      "sha256": "7f63da11a38718b06c69388e559a192004525a7ab685db60241b6c4202698443"
     },
     {
       "path": "public/launcher.html",
-      "bytes": 1688,
-      "sha256": "c288292ca41035b8cdff1a30971d1702a4c4ccaff1288ee0e71d3dd1948e125d"
+      "bytes": 2093,
+      "sha256": "82f3caffc2e4c775e2f2a96ebd9fc2df0256ebfb1ea136932704a71ecc757384"
     },
     {
       "path": "public/launcher.js",
-      "bytes": 2080,
-      "sha256": "c819836be7f049fb37ae0918b626ddce0f97e867d3273204cc7d4431c2dd20cc"
+      "bytes": 3128,
+      "sha256": "fc8da999307cead2db6366f51f70972b69f979d12f812e74b89f1ea39ae3cbe5"
+    },
+    {
+      "path": "lib/client-installer.js",
+      "bytes": 2306,
+      "sha256": "94c0489a83ca080964107fbad9da113c823a0e972ad08f4cbacf235055bdd94f"
+    },
+    {
+      "path": "lib/relay-client-source.json",
+      "bytes": 11657,
+      "sha256": "be51b98eda60269a10cb68495b5e028c3db855001a07f3a5ec07b95493ebfa39"
     }
   ]
 }

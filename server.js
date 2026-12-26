@@ -1,6 +1,7 @@
 'use strict';
 const http=require('node:http'), https=require('node:https'), fs=require('node:fs'), path=require('node:path'), crypto=require('node:crypto'), os=require('node:os');
 const {repoURL,download,checkManifest,compare}=require('./updater');
+const {buildClientInstaller}=require('./lib/client-installer');
 const ROOT=__dirname, DATA=path.join(ROOT,'dati'), DB=path.join(DATA,'server.json');
 fs.mkdirSync(DATA,{recursive:true});
 const env=process.env, PORT=Number(env.RELAY_PORT||8787), HOST=env.RELAY_HOST||'127.0.0.1';
@@ -27,7 +28,7 @@ function snapshot(u){return {me:publicUser(u),users:state.users.map(publicUser),
 const staticFiles={'/app':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/voice-meter.js':['voice-meter.js','text/javascript; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8']};
 const launcherFiles={'/launcher':['launcher.html','text/html; charset=utf-8'],'/launcher.css':['launcher.css','text/css; charset=utf-8'],'/launcher.js':['launcher.js','text/javascript; charset=utf-8']};
 function isLocal(req){return ['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)&&/^(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i.test(req.headers.host||'');}
-function localVersion(){try{return JSON.parse(fs.readFileSync(path.join(ROOT,'versione.json'),'utf8')).version||'0.2.2';}catch{return '0.2.2';}}
+function localVersion(){try{return JSON.parse(fs.readFileSync(path.join(ROOT,'versione.json'),'utf8')).version||'0.2.3';}catch{return '0.2.3';}}
 function lastCheck(){try{const c=JSON.parse(fs.readFileSync(path.join(ROOT,'ultimo-controllo.json'),'utf8'));return Number.isFinite(c.time)&&['updated','current','error'].includes(c.result)?{time:c.time,result:c.result}:null;}catch{return null;}}
 let checkCache=null,checkPending=null;
 async function checkLauncher(){if(checkCache&&Date.now()-checkCache.checkedAt<15000)return checkCache;if(checkPending)return checkPending;checkPending=(async()=>{const c=JSON.parse(fs.readFileSync(path.join(ROOT,'aggiornamenti.json'),'utf8'));const m=checkManifest(JSON.parse((await download(repoURL(c.repository)+'updates/manifest.json',32768)).toString('utf8')));const version=localVersion();checkCache={version,latest:m.version,updateAvailable:compare(m.version,version)>0,checkedAt:Date.now()};return checkCache;})();try{return await checkPending;}finally{checkPending=null;}}
@@ -36,6 +37,7 @@ async function handle(req,res){
   try{
     const url=new URL(req.url,'http://localhost'), p=url.pathname,method=req.method;
     if(method==='POST'){const origin=req.headers.origin;if(origin){const expected=`${tls?'https':'http'}://${req.headers.host}`;if(origin!==expected)return json(res,403,{error:'Origine non consentita'});}}
+    if(method==='POST'&&p==='/api/launcher/build-installer'){if(!isLocal(req)||req.headers.origin!==`${tls?'https':'http'}://${req.headers.host}`||!(req.headers['content-type']||'').startsWith('application/json'))return json(res,403,{error:'La creazione è disponibile solo dal launcher locale.'});await body(req);try{const binary=await buildClientInstaller();res.writeHead(200,{'Content-Type':'application/octet-stream','Content-Disposition':'attachment; filename=RelaySetup.exe','Content-Length':binary.length,'Cache-Control':'no-store'});return res.end(binary);}catch(e){return json(res,e.status||500,{error:e.message});}}
     if(method==='GET'&&p==='/api/launcher/status'){if(!isLocal(req))return json(res,404,{error:'Non trovato'});return json(res,200,{version:localVersion(),lastCheck:lastCheck()});}
     if(method==='GET'&&p==='/api/launcher/check'){if(!isLocal(req))return json(res,404,{error:'Non trovato'});try{return json(res,200,await checkLauncher());}catch{return json(res,503,{error:'Controllo aggiornamenti non disponibile'});}}
     if(method==='GET'&&(p==='/'||staticFiles[p]||launcherFiles[p])){if(launcherFiles[p]&&!isLocal(req))return json(res,404,{error:'Non trovato'});const [file,mime]=p==='/'?(isLocal(req)?launcherFiles['/launcher']:staticFiles['/app']):(staticFiles[p]||launcherFiles[p]);res.writeHead(200,{'Content-Type':mime,'Cache-Control':'no-store'});return res.end(fs.readFileSync(path.join(ROOT,'public',file)));}
